@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Little Diary for You</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display, Cormorant Garamond, Caveat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Floating Rose Petals & Soft Glowing Dust -->
+  <canvas id="atmosphereCanvas"></canvas>
+
+  <!-- Centered Single-Page Stage -->
+  <main class="stage">
+
+    <!-- 1. CLOSED HARDCOVER DIARY -->
+    <div id="closedDiary" class="diary-cover flex flex-col justify-between items-center text-center p-9 pl-12" onclick="openDiary()" role="button" aria-label="Tap to open diary">
+      <div class="cover-spine-groove"></div>
+      <div class="cover-ribbon"></div>
+
+      <!-- Gold Corner Accents -->
+      <div class="corner corner-tl"></div>
+      <div class="corner corner-tr"></div>
+      <div class="corner corner-bl"></div>
+      <div class="corner corner-br"></div>
+
+      <p class="text-[11px] uppercase tracking-[0.34em] text-goldSoft/80 pt-3">For the speacial one</p>
+
+      <div class="space-y-4">
+        <div class="w-10 h-px bg-gold/60 mx-auto"></div>
+        <h1 class="font-display text-4xl sm:text-[42px] font-semibold leading-tight gold-text">
+          The Mitu
+        </h1>
+        <p class="font-serif italic text-lg text-blush/90 tracking-wide">
+          A Little Paragraph for You
+        </p>
+        <div class="w-10 h-px bg-gold/60 mx-auto"></div>
+      </div>
+
+      <div class="pb-2 space-y-2">
+        <p class="font-serif italic text-sm text-cream/75 tracking-wider animate-pulse">
+          Tap to open
+        </p>
+        <span class="inline-block w-1.5 h-1.5 rounded-full bg-gold/80"></span>
+      </div>
+    </div>
+
+    <!-- 2. OPEN DIARY -->
+    <div id="openDiaryWrap" class="diary-open-wrap">
+      <!-- Top minimal bar: Close Diary -->
+      <div class="w-full flex items-center justify-between px-1">
+        <span class="font-display italic text-base sm:text-lg text-goldSoft/90 tracking-wide">A Little Diary for You</span>
+        <button onclick="closeDiary()" class="px-3.5 py-1.5 rounded-full border border-gold/40 bg-velvet/70 hover:bg-burgundy text-goldSoft text-xs uppercase tracking-widest transition flex items-center gap-1.5">
+          <span>Close Diary</span>
+          <span aria-hidden="true">✕</span>
+        </button>
+      </div>
+
+      <!-- Bound Diary Spread -->
+      <div class="diary-binding">
+        <div class="open-ribbon hidden sm:block"></div>
+        <div id="diarySpread" class="diary-spread">
+          <div class="spine-shadow"></div>
+
+          <!-- Left Decorative Dedication / Context Page (Desktop) -->
+          <div id="leftPagePanel" class="diary-page hidden md:flex items-center justify-center text-center border-r border-[#DECDB6]">
+            <div class="max-w-[230px] space-y-5">
+              <div class="w-8 h-px bg-gold/70 mx-auto"></div>
+              <p class="font-display italic text-2xl text-burgundy">For My Dearest</p>
+              <p id="leftQuote" class="font-serif italic text-base text-[#6A4C4F] leading-relaxed">
+                “Every page holds a few quiet lines meant only for you.”
+              </p>
+              <div class="w-8 h-px bg-gold/70 mx-auto"></div>
+              <p class="text-[11px] uppercase tracking-[0.26em] text-[#9A7A72]">Written For You</p>
+            </div>
+          </div>
+
+          <!-- Read-only Diary Page: আপনি এখানে প্রতিটি <p> ট্যাগের লেখা পরিবর্তন বা নতুন <p class="diary-entry">যোগ করতে পারবেন -->
+<div class="diary-page diary-page-right">
+<div class="flex items-center justify-between pb-2.5 mb-2 border-b border-[#DECDB6]">
+<span class="font-display italic text-sm text-burgundy/90">My Note</span>
+<span id="pageIndicator" class="text-xs tracking-widest uppercase text-[#8E6F6C]">Page 1 of 4</span>
+</div>
+
+<div class="lined-content">
+<!-- Page 1 -->
+<p class="diary-entry active">মিতু একজন স্তন্যপায়ী প্রাণী। তার ২টি হাত,২টি পা,২টি কান,২টি চোখ,একটি নাক ও লম্বা চুল আছে😐।সে ভাজাপোড়া খাবার পছন্দ করে, বুদ্ধি কম আর খালি কান্দে।🙄</p>
+
+              <!-- Page 2 -->
+              <p class="diary-entry">Mitu She Is The Most Outstanding Person I Ever Meet 😃. She Is Like A Addiction To Me. The More You Know Her The More You Fall For Her. Or Maybe I Can Say...</p>
+
+              <!-- Page 3 -->
+              <p class="diary-entry">Sometimes She Is Like The Sea. The Deeper You Dive Into Her, The Harder It Is To Break The Addiction. মানুষ যেমন আজও সমুদ্রের পুরোটা আবিষ্কার করতে পারেনি, তেমনি তার মুগ্ধতাও কখনো কোনো মাপকাঠিতে মাপা সম্ভব নয়।😌</p>
+
+              <!-- Page 4 -->
+              <p class="diary-entry">Or Sometimes She Is Like The Deep Forest. The Further You Wander In, The More Willingly You Lose Your Way. যেখানে হারিয়ে যাওয়াটা ভয়ের নয়, বরং এক অদ্ভুত প্রশান্তির। আমিও হারিয়ে যেতে চেয়েছিলাম।🙂</p>
+
+              <p class="diary-entry">Or Maybe She Is Like The Hills. Quietly Standing Tall, Wrapped In Mist, And Impossible Not To Fall For. যার চূড়ায় পৌঁছানো সহজ নয় কিন্তু প্রতিটা বাঁকে লুকিয়ে থাকে নতুন মুগ্ধতা।😌</p>
+
+              <p class="diary-entry">Or Maybe She Is Like The Wind. Unseen, Yet Felt In Everything, Gentle Enough To Calm You, Strong Enough To Move You. যাকে ধরে রাখা যায় না শুধু অনুভব করা যায়। আর সে পাশ দিয়ে গেলে মনের সব জানালা খুলে যায়।😃</p>
+
+              <p class="diary-entry">Or Maybe She Is Like A Fire. You Know You Might Burn Yet You Keep Moving Closer. The More You Try To Step Back The Stronger Her Glow Pulls You In. পুড়ে যাওয়ার ভয় আছে তবু দূরে থাকার উপায় নেই।😊</p>
+
+              <p class="diary-entry">Or Maybe She Is Simply Like The Water. Soft Enough To Slip Through Your Fingers And Strong Enough To Shape A Stone. She Never Forces Her Way Yet Slowly Quietly She Changes Everything She Touches. পানি যেমন ফোঁটায় ফোঁটায় পাথরেও দাগ কেটে যায় তেমনি সে ও নিঃশব্দে মনের ভেতর এমন ছাপ রেখে যায় যা আর মোছা যায় না এবং তার নিঃসঙ্গতা মনকে ফালা ফালা করে ফেলে।😮‍💨</p>
+
+              <p class="diary-entry">Or Maybe She Is Like The Soil. She Doesn't Promise You A Garden Yet Things Begin To Bloom Wherever She Is. মাটি যেমন ছোট্ট একটা বীজকে বুকে আগলে গাছ বানায় তেমনি তার কাছে থাকলে ভেতরের হারিয়ে যাওয়া স্বপ্নগুলোও আবার বাঁচতে শেখে।🙂</p>
+
+              <p class="diary-entry">Or Sometimes She Is Like The Stars. You Can See Her Light From Far Away, But Maybe She Is No Longer There. তারা যেমন না থেকেও অনেক দূর থেকে আমাদের নিজের অস্তিত্ব জানান দেয়, তেমনি সেও দূরে থেকে তোমার জীবন বদলে দিতে পারে।😌</p>
+
+              <p class="diary-entry">Or Sometimes She Is Like The Moon. You Can See Her Beauty From Far Away And You Can't Touch Or Hold It, Yet Can Feel It. She Is Far Beyond The Reach Of Your Hands Yet Close Enough To Light Your Heart. চাঁদ যেমন পূর্ণিমার রাতকে এত সুন্দর করে তোলে তেমনি সে আপনার জীবনকেও সুন্দর করে তুলতে পারে। 😌</p>
+
+              <p class="diary-entry">Or Sometimes She Is Like The Sun. Her Beauty Is Like The Sunshine, And Powerful Enough To Burn You Into Ashes. You Know She Will Burn You, But You Can't Survive Without Her. তার উপস্থিতি এতটাই প্রভাবশালী যে তুমি তার চারপাশেই নিজের জীবন, জগৎ এবং স্বপ্ন গড়ে তোলো।😅</p>
+
+              <p class="diary-entry">I Think This Quote Was Made Just For Her Ki
+Log Baste Hain Samundar Se
+Lekin Hum Tumhari Ankhon Meh Doobne Ko Taiyar Hain..!
+Kisko Dekhne Ki Chahat Kare...
+Tumko Dekhliya Hain Ek Bar...
+Tumhari Zulfon Ki Gehrai Hain Bohat
+Aur Humko Pasand Nehi Aata Hain Kinara
+Log Kehta Hain Chand Ka Tukda Ho Tumm
+Ham Kehte Hain Chand Tukda Hain Tumhara...🙂</p>
+
+              <p class="diary-entry">OR</p>
+
+              <p class="diary-entry">Log Subah Ka Intezaar Karte Hain
+Hum Bas Tumhare Muskurane Ka...
+Sooraj Toh Roz Nikalta Hai
+Par Ujaala Tumhare Aane Se Hota Hai...🙂</p>
+
+              <p class="diary-entry">I Know I Am No One To You And I Don't Have Any Value In Your Personal Life But In My Eyes You Are Special And Amazing And I Could Write A Whole Book About You. 🙂</p>
+
+              <p class="diary-entry">Warning ⚠️
+                Er Pore Abegi Kotha Ache Apni Caile Kate Dite Paren 🙂</p>
+
+              <p class="diary-entry">I Am So Unlucky That I Don't Have You In My Life... 🙂
+Apnake Amar Jibon Songi Hishabe Na Paoya Is A Great Loss. Apnar Sathe Pura Jibon Katate Na Para Is A Great Loss. Apnar Sathe Briddho Hote Na Para Is A Great Loss But Maybe One Day You Will Realize That It Was Your Loss Too.🙂</p>
+
+              <p class="diary-entry">Jani Ekta Shomoy Pore Hoytoh Apni Amake Vule Jaben Ar AmiO Life E Move On Korbo But Remember Me Whenever You Look At The Moon. 😁🌙</p>
+
+              <p class="diary-entry">Sorry, Good Luck And Happy New Year Dearest Panda😁.</p>
+
+            </div>
+
+            <!-- Bottom Page Status -->
+            <div class="pt-2.5 mt-1 border-t border-[#DECDB6]/70 flex items-center justify-between text-xs text-[#7D5E5B]">
+              <span class="italic opacity-80">Tap corners or buttons to flip</span>
+              <span id="charCounter" class="font-medium tabular-nums">0 chars</span>
+            </div>
+
+            <!-- Subtle curled page corner (tap to go next) -->
+            <div class="page-curl" onclick="nextPage()" title="Next Page"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Discreet Page Navigation Controls -->
+      <div class="w-full flex items-center justify-between px-1">
+        <button id="prevBtn" onclick="prevPage()" class="px-4 py-2 rounded-full border border-gold/35 bg-velvet/75 hover:bg-burgundy text-cream text-xs sm:text-sm tracking-wide transition disabled:opacity-30 disabled:cursor-not-allowed">
+          ← Prev
+        </button>
+
+        <button id="nextBtn" onclick="nextPage()" class="px-4 py-2 rounded-full border border-gold/45 bg-burgundy/85 hover:bg-roseDeep text-goldSoft text-xs sm:text-sm tracking-wide transition disabled:opacity-30 disabled:cursor-not-allowed">
+          Next Page →
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

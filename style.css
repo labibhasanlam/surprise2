@@ -1,0 +1,315 @@
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* Rich romantic dark-rose & velvet-burgundy background */
+body {
+  background:
+    radial-gradient(circle at 18% 20%, rgba(232, 180, 190, 0.20) 0%, transparent 45%),
+    radial-gradient(circle at 82% 80%, rgba(212, 175, 106, 0.16) 0%, transparent 48%),
+    radial-gradient(circle at 50% 50%, rgba(110, 35, 54, 0.35) 0%, transparent 65%),
+    linear-gradient(145deg, #1E090F 0%, #36121D 48%, #220A11 100%);
+  color: #FCF7EE;
+  font-family: 'Cormorant Garamond', serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Background floating petals & glowing dust canvas */
+#atmosphereCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Perspective wrapper for 3D diary transitions */
+.stage {
+  perspective: 1600px;
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+/* === CLOSED HARDCOVER DIARY === */
+.diary-cover {
+  width: min(86vw, 350px);
+  height: min(74vh, 490px);
+  position: relative;
+  border-radius: 6px 18px 18px 6px;
+  background:
+    radial-gradient(circle at 28% 20%, rgba(255, 225, 230, 0.09), transparent 55%),
+    linear-gradient(135deg, #6B2134 0%, #4A1624 50%, #2D0C15 100%);
+  box-shadow:
+    -6px 0 18px rgba(0, 0, 0, 0.45) inset,
+    0 30px 65px -12px rgba(0, 0, 0, 0.78),
+    0 12px 24px -8px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(212, 175, 106, 0.35);
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+
+.diary-cover:hover {
+  transform: translateY(-4px) rotateY(-4deg);
+}
+
+.diary-cover.opening {
+  transform: rotateY(-120deg) scale(0.95);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Spine groove */
+.cover-spine-groove {
+  position: absolute;
+  left: 18px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(90deg, rgba(0,0,0,0.45), rgba(255,255,255,0.08));
+}
+
+/* Satin ribbon bookmark peeking out */
+.cover-ribbon {
+  position: absolute;
+  bottom: -22px;
+  right: 42px;
+  width: 20px;
+  height: 36px;
+  background: linear-gradient(180deg, #9E2B42 0%, #6E192A 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.45);
+  z-index: -1;
+}
+
+/* Embossed gold text */
+.gold-text {
+  background: linear-gradient(180deg, #F6E4BE 0%, #D4AF6A 55%, #A37E3C 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.65));
+}
+
+/* Delicate gold corner ornaments */
+.corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: rgba(212, 175, 106, 0.65);
+}
+.corner-tl { top: 14px; left: 28px; border-top: 1.5px solid; border-left: 1.5px solid; }
+.corner-tr { top: 14px; right: 14px; border-top: 1.5px solid; border-right: 1.5px solid; }
+.corner-bl { bottom: 14px; left: 28px; border-bottom: 1.5px solid; border-left: 1.5px solid; }
+.corner-br { bottom: 14px; right: 14px; border-bottom: 1.5px solid; border-right: 1.5px solid; }
+
+/* === OPEN DIARY === */
+.diary-open-wrap {
+  width: min(94vw, 820px);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.diary-open-wrap.visible {
+  display: flex;
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Outer leather binding frame */
+.diary-binding {
+  width: 100%;
+  padding: 10px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #541B2A 0%, #330E18 50%, #541B2A 100%);
+  box-shadow:
+    0 30px 70px -15px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(212, 175, 106, 0.38),
+    inset 0 2px 4px rgba(255, 255, 255, 0.1);
+  position: relative;
+}
+
+/* Layered cream page stack */
+.diary-spread {
+  display: grid;
+  grid-template-columns: 1fr;
+  background: #FCF7EE;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  min-height: min(64vh, 450px);
+  box-shadow: 0 2px 0 #EAE0D0, 0 4px 0 #DDD0BC;
+}
+
+@media (min-width: 768px) {
+  .diary-spread {
+    grid-template-columns: 1fr 1fr;
+    min-height: 460px;
+  }
+}
+
+/* Center stitched spine shadow on desktop */
+.spine-shadow {
+  display: none;
+}
+@media (min-width: 768px) {
+  .spine-shadow {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    background: linear-gradient(
+      90deg,
+      rgba(58, 21, 27, 0.04) 0%,
+      rgba(58, 21, 27, 0.22) 45%,
+      rgba(28, 8, 12, 0.36) 50%,
+      rgba(58, 21, 27, 0.22) 55%,
+      rgba(58, 21, 27, 0.04) 100%
+    );
+    pointer-events: none;
+    z-index: 5;
+  }
+}
+
+/* Individual cream lined page */
+.diary-page {
+  position: relative;
+  padding: 26px 26px 18px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #3A2326;
+  background: linear-gradient(90deg, #F4EBDC 0%, #FCF7EE 10%, #FCF7EE 90%, #EFE3CE 100%);
+}
+
+.diary-page-right {
+  background: linear-gradient(90deg, #EFE3CE 0%, #FCF7EE 10%, #FCF7EE 90%, #F4EBDC 100%);
+}
+
+/* Read-only lined paper text container */
+.lined-content {
+  width: 100%;
+  flex: 1;
+  background: transparent;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 33px,
+    rgba(155, 118, 95, 0.22) 34px
+  );
+  line-height: 34px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1.55rem;
+  color: #3A2326;
+  padding: 0;
+  margin: 0;
+  overflow-y: auto;
+  background-attachment: local;
+}
+
+.diary-entry {
+  display: none;
+  margin: 0;
+  padding: 0;
+  white-space: pre-line;
+  word-wrap: break-word;
+  font-size: medium;
+}
+
+.diary-entry.active {
+  display: block;
+}
+
+/* Curled page corner hint on right bottom */
+.page-curl {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 28px;
+  height: 28px;
+  background: linear-gradient(135deg, transparent 50%, rgba(160, 128, 96, 0.22) 50%, #E7D9C2 100%);
+  border-top-left-radius: 6px;
+  cursor: pointer;
+  transition: width 0.25s ease, height 0.25s ease;
+}
+.page-curl:hover {
+  width: 36px;
+  height: 36px;
+}
+
+/* Smooth 3D Page Flip Animations */
+@keyframes flipForward {
+  0% { opacity: 0.35; transform: rotateY(-14deg) translateX(10px); }
+  100% { opacity: 1; transform: rotateY(0deg) translateX(0); }
+}
+@keyframes flipBackward {
+  0% { opacity: 0.35; transform: rotateY(14deg) translateX(-10px); }
+  100% { opacity: 1; transform: rotateY(0deg) translateX(0); }
+}
+.flip-next {
+  animation: flipForward 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: left center;
+}
+.flip-prev {
+  animation: flipBackward 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: right center;
+}
+
+/* Subtle ribbon at top right of open diary */
+.open-ribbon {
+  position: absolute;
+  top: -6px;
+  right: 52px;
+  width: 18px;
+  height: 44px;
+  background: linear-gradient(180deg, #9E2B42 0%, #6E192A 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* Laptop screen: show the diary at 80% size */
+@media (min-width: 768px) and (max-height: 900px) {
+  #closedDiary,
+  #openDiaryWrap { zoom: 0.8; }
+}
+
+/* Page height always fits the screen; long notes scroll inside the page */
+.diary-open-wrap .diary-spread {
+  height: min(460px, calc(100vh - 170px));
+  height: min(460px, calc(100dvh - 170px));
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+}
+.diary-page,
+.lined-content { min-height: 0; }
